@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Good.Lab case studies banner</title>
+<meta name="claude:search" content="An expanding case-study banner for a sustainability services website. Four photo cards with a dark overlay show client logos and big result numbers; at rest the first card is open with a customer quote, name, role and a read-more button, and hovering another card opens it instead. Also known as an accordion gallery, expanding panels or a testimonial strip.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Figtree:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, expert B2B proof — Good.Lab DS v1.0 / Brand Guide v1.1
+   IDEA: the homepage "Real results" case-study row, as an expanding accordion
+   PICTURE: four industry photo cards under a Navy overlay, one widened with the quote
+   COLOUR and TYPE: Cloud Blue band, Midnight overlay, white Figtree + DM Mono stats
+   LAYOUT: eyebrow/H2/link header, then a 1280px row of cards; stacks under 900px */
+:root{
+  --color-bg-band:#EEF5FC;--color-bg-surface:#FFFFFF;--color-bg-inverse:#0E1F35;
+  --color-text-primary:#0E0F11;--color-text-secondary:#5F6873;--color-text-heading:#0E1F35;
+  --color-text-link:#003581;--color-text-inverse:#FFFFFF;--color-action-hover:#2A5CA8;
+  --color-accent-dot:#2DC9A0;--graphics-navy-overlay:#25364F;
+  --radius-button:8px;--radius-card:16px;--f-sans:'Figtree',Inter,system-ui,sans-serif;--f-mono:'DM Mono',ui-monospace,monospace;
+  --focus-ring:0 0 0 2px #FFFFFF,0 0 0 4px #003581;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--color-bg-band);color:var(--color-text-primary);font:16px/1.5 var(--f-sans);overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.gl-cs{padding:96px 80px;max-width:1440px;margin:0 auto}
+.gl-cs__head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin:0 auto 40px;max-width:1280px}
+.gl-eyebrow{display:inline-flex;align-items:center;gap:8px;font:500 11px/14px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--color-text-primary)}
+.gl-eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--color-accent-dot)}
+.gl-cs h2{font:500 40px/48px var(--f-sans);letter-spacing:-.01em;color:var(--color-text-heading);margin:24px 0 16px;text-wrap:balance}
+.gl-cs__lead{font:400 18px/24px var(--f-sans);color:var(--color-text-secondary);margin:0;max-width:60ch}
+.gl-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:500 16px/24px var(--f-sans);color:var(--color-text-link);text-decoration:none;border-radius:4px;transition:color .15s ease-out}
+.gl-link:hover{color:var(--color-action-hover);text-decoration:underline}
+.gl-link:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+</style>
+<section class="gl-cs" aria-labelledby="gl-cs-title">
+  <div class="gl-cs__head">
+    <div>
+      <span class="gl-eyebrow">Case studies</span>
+      <h2 id="gl-cs-title">100+ leading companies choose Good.Lab.</h2>
+      <p class="gl-cs__lead">Outcomes you can point to. Results you can count on.</p>
+    </div>
+  </div>
+<style>
+/* Row: at rest the first card is open (like getgoodlab.com); hover opens another, leaving the row returns to the first */
+.gl-row{display:flex;gap:16px;height:480px;max-width:1280px;margin:0 auto}
+.gl-card{position:relative;flex:1 1 0;overflow:hidden;border-radius:var(--radius-card);background:var(--graphics-navy-overlay);color:var(--color-text-inverse);
+  cursor:pointer;isolation:isolate;container-type:inline-size;transition:flex-grow .6s cubic-bezier(.2,.7,.2,1);outline:none}
+.gl-card[aria-expanded=true]{flex-grow:3.2;cursor:default}
+.gl-card:focus-visible{box-shadow:0 0 0 2px var(--color-bg-band),0 0 0 4px #003581}
+/* Photo fallback (shows only if the image/video can't load) */
+.gl-card__media{position:absolute;inset:0;z-index:-2;background:
+  repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 48px),
+  repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 48px),var(--graphics-navy-overlay)}
+.gl-card__media img,.gl-card__media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),opacity .4s}
+.gl-card__media video{opacity:0}
+.gl-card__media video.is-on{opacity:1}
+.gl-card:hover .gl-card__media img,.gl-card:hover .gl-card__media video{transform:scale(1.03)}
+.gl-card::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(14,31,53,.56)}
+
+.gl-card__in{position:absolute;inset:0;display:flex;flex-direction:column;padding:36px 24px 24px}
+.gl-card[aria-expanded=true] .gl-card__in{padding:36px 36px 28px}
+.gl-card__logo{flex:none;height:32px;display:flex;align-items:center}
+.gl-card__logo img{max-height:32px;max-width:min(140px,100%);object-fit:contain;object-position:left center}
+.gl-card__logo span{font:500 10px/14px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;border:1px dashed rgba(255,255,255,.45);padding:4px 8px;border-radius:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+
+/* Quote block — only on the open card. Fixed width so text never reflows or cuts mid-animation */
+.gl-card__body{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;width:min(520px,calc(100cqi - 72px));min-height:0;
+  opacity:0;transform:translateY(12px);visibility:hidden;transition:opacity .2s,transform .2s,visibility 0s .2s}
+.gl-card[aria-expanded=true] .gl-card__body{opacity:1;transform:none;visibility:visible;transition:opacity .45s .3s ease-out,transform .45s .3s ease-out,visibility 0s}
+.gl-quote{margin:0;font:italic 400 clamp(17px,1.65vw,21px)/1.45 var(--f-sans);text-wrap:pretty}
+.gl-who{margin-top:24px;font:400 17px/1.35 var(--f-sans)}
+.gl-who small{display:block;font-size:16px;opacity:.85;margin-top:2px}
+
+/* Stat — always visible on every card, sized to the card so it never cuts */
+.gl-card__foot{flex:none;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:auto}
+.gl-stat{font:500 clamp(36px,30cqi,60px)/1 var(--f-mono);letter-spacing:-.02em;white-space:nowrap}
+.gl-card[aria-expanded=true] .gl-stat{font-size:60px}
+.gl-stat-l{margin-top:12px;font:500 11px/16px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;max-width:26ch;overflow-wrap:break-word;hyphens:auto}
+.gl-btn{flex:none;display:inline-flex;align-items:center;gap:8px;height:45px;padding:12px 18px;border-radius:var(--radius-button);background:var(--color-bg-surface);color:var(--color-text-primary);
+  font:500 16px/21px var(--f-sans);text-decoration:none;white-space:nowrap;transition:background .15s ease-out,color .15s ease-out,opacity .3s}
+.gl-card[aria-expanded=false] .gl-btn{display:none}
+.gl-btn:hover{background:var(--color-action-hover);color:var(--color-text-inverse)}
+.gl-btn:active{transform:scale(.98)}
+.gl-btn:focus-visible{outline:none;box-shadow:0 0 0 2px #0E1F35,0 0 0 4px #FFFFFF}
+
+@media (max-width:1100px){.gl-cs{padding:80px 40px}.gl-card[aria-expanded=true] .gl-stat{font-size:48px}}
+@media (max-width:900px){
+  .gl-cs{padding:64px 20px}.gl-cs h2{font-size:30px;line-height:36px}
+  .gl-row{flex-direction:column;height:auto;gap:12px}
+  .gl-card{flex:none;height:190px;transition:height .5s cubic-bezier(.2,.7,.2,1)}
+  .gl-card[aria-expanded=true]{height:auto;min-height:190px}
+  .gl-card[aria-expanded=true] .gl-card__in{position:relative;inset:auto}
+  .gl-card__in,.gl-card[aria-expanded=true] .gl-card__in{padding:24px 20px 20px}
+  .gl-card[aria-expanded=false] .gl-card__body{display:none}
+  .gl-card__body{width:100%;margin:24px 0}
+  .gl-stat,.gl-card[aria-expanded=true] .gl-stat{font-size:44px}
+  .gl-card__foot{flex-wrap:wrap}
+}
+</style>
+  <div class="gl-row" id="gl-row" role="list"></div>
+  <p style="max-width:1280px;margin:16px auto 0;font:400 12px/18px var(--f-sans);color:var(--color-text-secondary)"></p>
+</section>
+
+<script>
+{
+/* ================================================================
+   EDIT MEDIA HERE — images, videos and logos for each card
+   ----------------------------------------------------------------
+   image : poster photo (PNG/JPG/WebP). Shown at rest and while the video loads.
+   video : MP4 that plays when the card is open. Leave '' for photo only.
+   logo  : white client logo (SVG/PNG). Leave '' to show the name instead.
+   Order of this list = order of the cards. The first card opens by default.
+   ================================================================ */
+const MEDIA = {
+  tko: {
+    image: 'https://cdn.prod.website-files.com/69fda6bb2f3d7e02f1765885/6a7c21c75f4fab8eb99c56e3_03_Thumbnail_Case%20Studies_TKO.png',
+    video: 'https://s3.amazonaws.com/webflow-prod-assets/69f5c606392e59bac6dcd0ff/6a7b6fbd640c7f63e90e8cdf_03_Video_Case%20Studies_TKO.mp4',
+    logo:  'https://cdn.prod.website-files.com/69fda6bb2f3d7e02f1765885/6a85f551858e14a7a6544eca_TKO%20EVOLUTION.png'
+  },
+  brock: {
+    image: 'https://cdn.prod.website-files.com/69fda6bb2f3d7e02f1765885/6a7b6c382b0b8c17ff77a59a_01_Thumbnail_Case%20Studies_Brock.png',
+    video: 'https://s3.amazonaws.com/webflow-prod-assets/69f5c606392e59bac6dcd0ff/6a7b6c6aa150a191733ee1bc_01_Video_Case%20Studies_Brock.mp4',
+    logo:  'https://cdn.prod.website-files.com/69fda6bb2f3d7e02f1765885/6a85fe2e2993d6883c032299_Brock%20W.svg'
+  },
+  kaeser: {
+    image: 'https://cdn.prod.website-files.com/69fda6bb2f3d7e02f1765885/6a7c21905d7e4d2d8993e0e1_03_Thumbnail_Case%20Studies_Kaeser.png',
+    video: 'https://s3.amazonaws.com/webflow-prod-assets/69f5c606392e59bac6dcd0ff/6a7b6f79a60789265840f23f_04_Video_Case%20Studies_Kaeser.mp4',
+    logo:  'https://cdn.prod.website-files.com/69fda6bb2f3d7e02f1765885/6a85fe584b358ab4df8e398a_Kaeser%20Compressors%20White.svg'
+  },
+  marten: {
+    image: 'https://cdn.prod.website-files.com/69fda6bb2f3d7e02f1765885/6a7b6f0a5c413f3d856cf50e_02_Thumbnail_Case%20Studies_Marten.png',
+    video: 'https://s3.amazonaws.com/webflow-prod-assets/69f5c606392e59bac6dcd0ff/6a7b6f3580f856fc416518ce_02_Video_Case%20Studies_Marten.mp4',
+    logo:  'https://cdn.prod.website-files.com/69fda6bb2f3d7e02f1765885/6a7c2145b2b102b92c162af0_marten.png'
+  }
+};
+/* ======================= END MEDIA SECTION ======================= */
+
+/* Copy — approved proof only (Brand Guide v1.1) */
+const cases=[
+  {id:'tko',name:'TKO Evolution',
+   quote:'Good.Lab helped us think longer term about our sustainability efforts at TKO. We are now more confident in our ability to talk to suppliers, respond to customers, and manage sustainability requirements going forward.',
+   who:'Howard Posner',role:'COO',stat:'3',label:'Key customers retained via CDP disclosure',
+   url:'#'},
+  {id:'brock',name:'Brock',
+   quote:'Good.Lab has lifted a huge burden from our team, saving us invaluable time.',
+   who:'David Sommer',role:'NCCER Program and Assessment Director',stat:'+23',label:'EcoVadis score',
+   url:'#'},
+  {id:'kaeser',name:'Kaeser Compressors',
+   quote:'Good.Lab gave us a complete, regulation-ready view of our value-chain impact.',
+   who:'Michael Camber',role:'Marketing Services Manager',stat:'1–3',label:'Multi-year Scope 1–3 GHG accounting baseline',
+   url:'#'},
+  {id:'marten',name:'Marten',
+   quote:'Good.Lab brought the tools and expertise to help us move faster and stay focused.',
+   who:'Jim Hinnendael',role:'Chief Finance Officer',stat:'+15',label:'EcoVadis score',
+   url:'#'}
+];
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const chev='<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const row=document.getElementById('gl-row');
+row.innerHTML=cases.map((c,i)=>{
+  const m=MEDIA[c.id]||{};
+  return `
+<article class="gl-card" role="listitem" tabindex="0" aria-expanded="${i===0}" aria-label="${esc(c.name)} case study">
+  <div class="gl-card__media">
+    ${m.image?`<img src="${esc(m.image)}" alt="" loading="lazy">`:''}
+    ${m.video?`<video muted loop playsinline preload="none" src="${esc(m.video)}"></video>`:''}
+  </div>
+  <div class="gl-card__in">
+    <div class="gl-card__logo">${m.logo?`<img src="${esc(m.logo)}" alt="${esc(c.name)}" data-name="${esc(c.name)}">`:`<span>${esc(c.name)}</span>`}</div>
+    <div class="gl-card__body">
+      <blockquote class="gl-quote">“${esc(c.quote)}”</blockquote>
+      <div class="gl-who">${esc(c.who)}<small>${esc(c.role)}</small></div>
+    </div>
+    <div class="gl-card__foot">
+      <div><div class="gl-stat">${esc(c.stat)}</div><div class="gl-stat-l">${esc(c.label)}</div></div>
+      <a class="gl-btn" href="${esc(c.url)}" target="_blank" rel="noopener">Read case study ${chev}</a>
+    </div>
+  </div>
+</article>`}).join('');
+
+/* Fallbacks when a file can't load */
+row.querySelectorAll('.gl-card__media img,.gl-card__media video').forEach(el=>el.addEventListener('error',()=>el.remove()));
+row.querySelectorAll('.gl-card__logo img').forEach(el=>el.addEventListener('error',()=>{
+  const s=document.createElement('span');s.textContent=el.dataset.name;el.replaceWith(s);
+}));
+
+const cards=[...row.querySelectorAll('.gl-card')];
+const DEFAULT=0;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hoverable=matchMedia('(hover:hover) and (min-width:901px)');
+function activate(n){
+  cards.forEach((el,i)=>{
+    const on=i===n;el.setAttribute('aria-expanded',on);
+    const v=el.querySelector('video');if(!v)return;
+    if(on&&!reduce){v.preload='auto';v.play().then(()=>v.classList.add('is-on')).catch(()=>{});}
+    else{v.pause();v.classList.remove('is-on');}
+  });
+}
+cards.forEach((el,i)=>{
+  el.addEventListener('click',e=>{if(!e.target.closest('.gl-btn'))activate(i)});
+  el.addEventListener('mouseenter',()=>{if(hoverable.matches)activate(i)});
+  el.addEventListener('keydown',e=>{
+    if(e.target!==el)return;
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();activate(i)}
+    const d=e.key==='ArrowRight'||e.key==='ArrowDown'?1:e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:0;
+    if(d){e.preventDefault();const n=(i+d+cards.length)%cards.length;cards[n].focus();activate(n)}
+  });
+});
+/* No hover → back to the rest state (first card open), like getgoodlab.com */
+row.addEventListener('mouseleave',()=>{if(hoverable.matches&&!row.contains(document.activeElement))activate(DEFAULT)});
+activate(DEFAULT);
+}
+</script>
+</body>
+</html>
